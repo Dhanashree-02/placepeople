@@ -1,0 +1,144 @@
+.contact {
+    padding: 80px 20px;
+  }
+  
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .sectionHead {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .title h2 {
+    font-size: 2.5rem;
+    color: #222;
+  }
+  
+  .title p {
+    color: #555;
+    margin-top: 10px;
+  }
+  
+  .badge {
+    background: #007bff;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  
+  .infoCard {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+  
+  .infoCard h3 {
+    margin-bottom: 15px;
+    color: #111;
+  }
+  
+  .infoCard ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    color: #444;
+  }
+  
+  .infoCard li {
+    margin-bottom: 12px;
+  }
+  
+  .socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .socials a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .socials a:hover {
+    color: #0056b3;
+  }
+  
+  .formCard {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+  
+  .input,
+  .textarea,
+  select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border 0.3s;
+  }
+  
+  .input:focus,
+  .textarea:focus,
+  select:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+  
+  .textarea {
+    height: 120px;
+    resize: none;
+  }
+  
+  .btn {
+    background: #007bff;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .btn:hover {
+    background: #0056b3;
+  }
+  
+  .formFooter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .success {
+    color: green;
+    font-size: 14px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  

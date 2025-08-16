@@ -1,0 +1,70 @@
+.testimonials {
+    padding: 80px 0;
+    background: #f9f9ff;
+  }
+  
+  .sectionHead {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .title h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-top: 10px;
+  }
+  
+  .badge {
+    background: #6c63ff;
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+  
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #6c63ff;
+  }
+  
+  .role {
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .quote {
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+  }
+  

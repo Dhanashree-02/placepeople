@@ -1,0 +1,103 @@
+.siteHeader {
+    width: 100%;
+    background: #0d0d0d;
+    padding: 12px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .navWrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+  }
+  
+  .brand img {
+    margin-right: 8px;
+  }
+  
+  .navToggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    display: none;
+    cursor: pointer;
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  
+  .nav a {
+    text-decoration: none;
+    color: #ddd;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .nav a:hover {
+    color: #fff;
+  }
+  
+  .active {
+    color: #fff;
+    border-bottom: 2px solid #00c4ff;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .btnPrimary {
+    background: #00c4ff;
+    color: #000 !important;
+  }
+  
+  .btnPrimary:hover {
+    background: #00a3d6;
+  }
+  
+  /* Mobile */
+  @media (max-width: 768px) {
+    .navToggle {
+      display: block;
+    }
+  
+    .nav {
+      position: absolute;
+      top: 64px;
+      right: 0;
+      background: #111;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      width: 220px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      gap: 16px;
+    }
+  
+    .open {
+      transform: translateX(0);
+    }
+  }
+  

@@ -1,0 +1,112 @@
+.page {
+    padding: 4rem 2rem;
+    font-family: "Poppins", sans-serif;
+    color: #333;
+  }
+  
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  
+  /* Job Openings */
+  .jobs {
+    margin-bottom: 4rem;
+  }
+  
+  .jobs h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+  }
+  
+  .jobGrid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  
+  .jobCard {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+  }
+  
+  .jobCard:hover {
+    transform: translateY(-5px);
+  }
+  
+  .jobCard h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+  }
+  
+  .meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  
+  .applyBtn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .applyBtn:hover {
+    background: var(--primary-dark);
+  }
+  
+  /* Culture Section */
+  .culture {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+  
+  .culture h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .culture ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+  }
+  
+  .culture li {
+    margin: 0.5rem 0;
+    color: #444;
+  }
+  
+  /* CTA */
+  .cta {
+    text-align: center;
+    background: #f9f9f9;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+  }
+  
+  .cta h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  

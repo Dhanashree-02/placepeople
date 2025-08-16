@@ -1,28 +1,31 @@
-import React from 'react'
-import About from './components/About'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import Hero from './components/Hero'
-import Navbar from './components/Navbar'
-import Services from './components/Services'
-import Stats from './components/Stats'
-import Testimonials from './components/Testimonials'
-import Work from './components/Work'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";
+import Home from "./pages/Home/Home";
+import Services from "./pages/Services/Services";
+import Work from "./pages/Work/Work";
+import About from "./pages/About/About";
+import Careers from "./pages/Careers/Careers";
+import Contact from "./pages/Contact/Contact";
+import "./index.css";
 
-export default function App() {
+function App() {
   return (
-    <>
+    <Router>
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Services />
-        <Work />
-        <Stats />
-        <Testimonials />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </main>
       <Footer />
-    </>
-  )
+    </Router>
+  );
 }
+
+export default App;
