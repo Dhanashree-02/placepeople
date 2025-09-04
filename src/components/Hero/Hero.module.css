@@ -1,136 +1,265 @@
 .hero {
-  width: 100%;
-  min-height: 90vh;
   display: flex;
-  align-items: center;
-  background: #f9f9f9;
-  padding: 4rem 2rem;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 100px 0 80px;
+  overflow: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 20% 30%, rgba(108, 99, 255, 0.1) 0%, transparent 25%),
+                    radial-gradient(circle at 80% 70%, rgba(108, 99, 255, 0.1) 0%, transparent 25%);
+  z-index: 0;
 }
 
 .container {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: row;
   max-width: 1200px;
   margin: 0 auto;
-  width: 100%;
-  gap: 2rem;
+  padding: 0 20px;
+  gap: 60px;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.container.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .content {
-  flex: 1 1 500px;
+  flex-basis: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.badgeWrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .badge {
-  display: inline-block;
-  background: #007bff;
-  color: white;
-  font-size: 0.9rem;
-  padding: 0.4rem 1rem;
+  display: flex;
+  align-items: center;
+  background: #6c63ff;
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 6px 14px;
   border-radius: 20px;
-  margin-bottom: 1rem;
+  text-transform: uppercase;
   font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
 }
 
-.content h1 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
+.badgeIcon {
+  margin-right: 6px;
+}
+
+.badgeDot {
+  width: 5px;
+  height: 5px;
+  background-color: #6c63ff;
+  border-radius: 50%;
+  margin: 0 10px;
+}
+
+.trustBadge {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #6c63ff;
+  font-weight: 500;
+}
+
+.badgeUserIcon {
+  margin-right: 6px;
+}
+
+.heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
   color: #222;
   line-height: 1.2;
 }
 
-.content p {
-  font-size: 1.1rem;
+.highlight {
+  color: #6c63ff;
+  position: relative;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(108, 99, 255, 0.2);
+  z-index: -1;
+}
+
+.description {
+  font-size: 1.2rem;
   color: #555;
   margin-bottom: 2rem;
   max-width: 500px;
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
-  border-radius: 30px;
+  padding: 1rem 1.8rem;
+  border-radius: 50px;
   font-weight: 600;
   transition: all 0.3s ease;
   cursor: pointer;
   text-decoration: none;
+  font-size: 1rem;
 }
 
 .primary {
-  background: #007bff;
+  background: #6c63ff;
   color: white;
   border: none;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
 }
 
 .primary:hover {
-  background: #0056b3;
+  background: #5a52d5;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
 }
 
 .secondary {
   background: transparent;
-  border: 2px solid #007bff;
-  color: #007bff;
+  border: 2px solid #6c63ff;
+  color: #6c63ff;
 }
 
 .secondary:hover {
-  background: #007bff;
-  color: white;
-}
-
-.kpis {
-  display: flex;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.kpi small {
-  display: block;
-  font-size: 0.9rem;
-  color: #777;
-}
-
-.kpi b {
-  font-size: 1.4rem;
-  color: #222;
+  background: rgba(108, 99, 255, 0.1);
+  transform: translateY(-3px);
 }
 
 .media {
-  flex: 1 1 400px;
+  flex: 1 1 500px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.media img {
+.imageWrapper {
+  position: relative;
+  max-width: 100%;
   width: 100%;
-  max-width: 450px;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+.imageSlider {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.sliderImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.activeImage {
+  opacity: 1;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.imageDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.activeDot {
+  background-color: #fff;
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
   .container {
-    flex-direction: column-reverse;
+    flex-direction: column;
     text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .heading {
+    font-size: 2.5rem;
   }
 
   .actions {
     justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
   }
 
-  .kpis {
+  .badgeWrapper {
     justify-content: center;
+    flex-wrap: wrap;
   }
 }
