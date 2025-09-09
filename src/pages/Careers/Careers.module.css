@@ -5,34 +5,44 @@
   overflow-x: hidden;
 }
 
-/* Common Styles */
+/* Common Section Animation */
+.section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section Header */
 .sectionHeader {
   text-align: center;
   margin-bottom: 3rem;
 }
-
 .sectionHeader h2 {
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
   position: relative;
 }
-
 .highlight {
-  color: var(--primary);
-  position: relative;
+  color: var(--primary, #6c63ff);
 }
-
 .underline {
   height: 4px;
   width: 80px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background: linear-gradient(
+    90deg,
+    var(--primary, #6c63ff),
+    var(--secondary, #ff6584)
+  );
   margin: 0.5rem auto 1.5rem;
   border-radius: 2px;
 }
-
 .sectionHeader p {
   font-size: 1.2rem;
-  color: var(--muted);
+  color: var(--muted, #666);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -46,36 +56,26 @@
   overflow: hidden;
   line-height: 0;
 }
-
 .shapeDivider svg {
   position: relative;
   display: block;
   width: calc(100% + 1.3px);
   height: 80px;
 }
-
 .shapeFill {
-  fill: #FFFFFF;
-}
-
-/* Animation for sections */
-.hero, .jobs, .culture, .cta {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.visible {
-  opacity: 1;
-  transform: translateY(0);
+  fill: #fff;
 }
 
 /* Hero Section */
 .hero {
   position: relative;
   text-align: center;
-  padding: 8rem 2rem 10rem;
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+  padding: 8rem 2rem 6rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-light, #6c63ff) 0%,
+    var(--secondary-light, #ff6584) 100%
+  );
   color: white;
   margin-bottom: 4rem;
 }
@@ -86,7 +86,6 @@
   position: relative;
   z-index: 2;
 }
-
 .badge {
   display: inline-block;
   background: rgba(255, 255, 255, 0.2);
@@ -96,13 +95,11 @@
   margin-bottom: 1.5rem;
   backdrop-filter: blur(5px);
 }
-
 .hero h1 {
   font-size: 3.5rem;
   margin-bottom: 1.5rem;
   color: white;
 }
-
 .hero p {
   font-size: 1.3rem;
   color: rgba(255, 255, 255, 0.9);
@@ -112,9 +109,10 @@
   margin-right: auto;
 }
 
+/* Buttons */
 .primaryBtn {
   background: white;
-  color: var(--primary);
+  color: var(--primary, #6c63ff);
   border: none;
   padding: 0.8rem 2rem;
   border-radius: 30px;
@@ -124,16 +122,14 @@
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
-
 .primaryBtn:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
-
 .secondaryBtn {
   background: transparent;
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  color: var(--primary, #6c63ff);
+  border: 2px solid var(--primary, #6c63ff);
   padding: 0.8rem 2rem;
   border-radius: 30px;
   font-weight: 600;
@@ -142,18 +138,16 @@
   transition: all 0.3s ease;
   margin-left: 1rem;
 }
-
 .secondaryBtn:hover {
-  background: var(--primary-light);
+  background: var(--primary-light, #6c63ff);
   color: white;
 }
 
-/* Job Openings */
+/* Jobs Section */
 .jobs {
   padding: 5rem 2rem;
   margin-bottom: 4rem;
 }
-
 .jobGrid {
   display: grid;
   gap: 2rem;
@@ -161,7 +155,6 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-
 .jobCard {
   background: white;
   padding: 2rem;
@@ -172,18 +165,14 @@
   display: flex;
   flex-direction: column;
 }
-
 .jobCard:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-light);
+  border-color: var(--primary-light, #6c63ff);
 }
-
 .jobIcon {
   font-size: 2.5rem;
-  color: var(--primary);
-  margin-bottom: 1.5rem;
-  background: var(--primary-light);
+  background: var(--primary-light, #6c63ff);
   width: 70px;
   height: 70px;
   display: flex;
@@ -191,56 +180,49 @@
   justify-content: center;
   border-radius: 15px;
   color: white;
+  margin-bottom: 1.5rem;
 }
-
 .jobCard h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
-  color: var(--primary);
+  color: var(--primary, #6c63ff);
 }
-
 .meta {
   display: flex;
   gap: 1.5rem;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--muted, #666);
   margin-bottom: 1.5rem;
 }
-
 .meta div {
   display: flex;
   align-items: center;
 }
-
 .metaIcon {
   margin-right: 0.5rem;
-  color: var(--primary);
+  color: var(--primary, #6c63ff);
 }
-
 .jobDesc {
   margin-bottom: 1.5rem;
-  color: var(--muted);
+  color: var(--muted, #666);
   line-height: 1.6;
   flex-grow: 1;
 }
-
 .skillTags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
-
 .tag {
-  background: var(--primary-light);
+  background: var(--primary-light, #6c63ff);
   color: white;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.8rem;
 }
-
 .applyBtn {
-  background: var(--primary);
+  background: var(--primary, #6c63ff);
   color: white;
   border: none;
   padding: 0.8rem 0;
@@ -250,9 +232,8 @@
   font-weight: 600;
   width: 100%;
 }
-
 .applyBtn:hover {
-  background: var(--primary-dark);
+  background: var(--primary-dark, #4b46a5);
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
@@ -263,7 +244,6 @@
   margin-bottom: 4rem;
   background: #f9fafb;
 }
-
 .perksGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -271,7 +251,6 @@
   max-width: 1200px;
   margin: 0 auto 4rem;
 }
-
 .perkCard {
   background: white;
   padding: 2rem;
@@ -280,17 +259,19 @@
   text-align: center;
   transition: all 0.3s ease;
 }
-
 .perkCard:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
-
 .perkIcon {
   font-size: 2rem;
   color: white;
   margin: 0 auto 1.5rem;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #6c63ff) 0%,
+    var(--secondary, #ff6584) 100%
+  );
   width: 70px;
   height: 70px;
   display: flex;
@@ -298,18 +279,15 @@
   justify-content: center;
   border-radius: 50%;
 }
-
 .perkCard h3 {
   font-size: 1.3rem;
   margin-bottom: 1rem;
-  color: var(--primary);
+  color: var(--primary, #6c63ff);
 }
-
 .perkCard p {
-  color: var(--muted);
+  color: var(--muted, #666);
   line-height: 1.6;
 }
-
 .cultureGallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -317,116 +295,99 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-
 .galleryItem {
   border-radius: 15px;
   overflow: hidden;
   height: 250px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
-
 .galleryItem img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
-
 .galleryItem:hover img {
   transform: scale(1.05);
 }
 
-/* CTA */
+/* CTA Section */
 .cta {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #6c63ff) 0%,
+    var(--secondary, #ff6584) 100%
+  );
   padding: 5rem 2rem;
   text-align: center;
   color: white;
 }
-
 .ctaContent {
   max-width: 800px;
   margin: 0 auto;
 }
-
 .cta h2 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
 }
-
 .cta p {
   font-size: 1.2rem;
   margin-bottom: 2.5rem;
   opacity: 0.9;
 }
-
 .ctaActions {
   display: flex;
   justify-content: center;
   gap: 1rem;
   flex-wrap: wrap;
 }
-
 .cta .primaryBtn {
   background: white;
-  color: var(--primary);
+  color: var(--primary, #6c63ff);
 }
-
 .cta .secondaryBtn {
   border-color: white;
   color: white;
 }
-
 .cta .secondaryBtn:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 
+/* Responsive */
 @media (max-width: 992px) {
   .hero h1 {
     font-size: 2.8rem;
   }
-  
   .cultureGallery {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
 @media (max-width: 768px) {
-  .page {
-    padding: 0;
-  }
-  
   .hero {
     padding: 6rem 1.5rem 8rem;
   }
-  
   .hero h1 {
     font-size: 2.2rem;
   }
-  
   .hero p {
     font-size: 1.1rem;
   }
-  
-  .jobs, .culture {
+  .jobs,
+  .culture {
     padding: 4rem 1.5rem;
   }
-  
-  .jobGrid, .perksGrid {
+  .jobGrid,
+  .perksGrid {
     grid-template-columns: 1fr;
   }
-  
   .cultureGallery {
     grid-template-columns: 1fr;
   }
-  
   .ctaActions {
     flex-direction: column;
   }
-  
   .secondaryBtn {
     margin-left: 0;
     margin-top: 1rem;
   }
 }
-  

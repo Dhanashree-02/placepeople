@@ -43,63 +43,92 @@ export default function Services() {
   const services = [
     {
       icon: <FaLaptopCode />,
-      title: "Web Development",
-      desc: "High-performing and scalable websites built with modern frameworks like React, Next.js, and Node.js.",
-      features: ["Custom Web Applications", "E-commerce Solutions", "CMS Development", "API Integration"]
+      title: "Recruitment Solutions",
+      desc: "Connecting businesses with the right talent through efficient and tailored hiring processes.",
+      features: [
+        "Executive Search",
+        "Permanent Staffing",
+        "Campus Hiring",
+        "Industry-Specific Recruitment"
+      ]
     },
     {
       icon: <FaPalette />,
-      title: "UI/UX Design",
-      desc: "Engaging user experiences and modern design systems that enhance brand identity and usability.",
-      features: ["User Research", "Wireframing & Prototyping", "Visual Design", "Usability Testing"]
+      title: "Staffing Services",
+      desc: "Flexible staffing models designed to support your workforce needs and optimize costs.",
+      features: [
+        "Temporary Staffing",
+        "Contract-to-Hire",
+        "Payroll Management",
+        "On-Demand Workforce"
+      ]
     },
     {
       icon: <FaBullhorn />,
-      title: "Digital Marketing",
-      desc: "Boost your online presence with SEO, social media campaigns, and targeted digital strategies.",
-      features: ["Content Marketing", "Email Campaigns", "Social Media Management", "Analytics & Reporting"]
+      title: "HR Consulting",
+      desc: "Comprehensive HR strategies that align with business objectives and improve employee engagement.",
+      features: [
+        "Policy & Compliance",
+        "Performance Management",
+        "Compensation Planning",
+        "HR Technology Solutions"
+      ]
     },
     {
       icon: <FaMobileAlt />,
-      title: "App Development",
-      desc: "Cross-platform mobile applications with seamless performance and beautiful user interfaces.",
-      features: ["iOS & Android Apps", "React Native", "Flutter Development", "App Store Optimization"]
+      title: "Corporate Training",
+      desc: "Upskilling your workforce with practical training programs that drive growth and innovation.",
+      features: [
+        "Leadership Training",
+        "Soft Skills Development",
+        "Technical Training",
+        "Customized Learning Modules"
+      ]
     },
     {
       icon: <FaSearch />,
-      title: "SEO Optimization",
-      desc: "Improve search rankings and drive organic traffic with proven SEO techniques and analytics.",
-      features: ["Keyword Research", "On-page SEO", "Technical SEO", "Link Building"]
+      title: "Career Counseling",
+      desc: "Guidance for individuals to make informed career choices and achieve professional success.",
+      features: [
+        "Resume Building",
+        "Interview Preparation",
+        "Career Roadmap Planning",
+        "Skill Development Guidance"
+      ]
     },
     {
       icon: <FaCloud />,
-      title: "Cloud Solutions",
-      desc: "Reliable cloud hosting, migration, and deployment strategies for maximum uptime and efficiency.",
-      features: ["AWS & Azure Services", "Cloud Migration", "DevOps", "Serverless Architecture"]
+      title: "Strategic Consulting",
+      desc: "Helping organizations adapt to change and stay ahead with innovative business strategies.",
+      features: [
+        "Business Process Optimization",
+        "Change Management",
+        "Technology Integration",
+        "Future-Ready Strategies"
+      ]
     },
   ];
-
+  
   const processSteps = [
-    { number: "01", title: "Discovery", description: "We learn about your business, goals, and requirements" },
-    { number: "02", title: "Strategy", description: "We create a tailored plan to achieve your objectives" },
-    { number: "03", title: "Design", description: "We craft beautiful, functional designs for your project" },
-    { number: "04", title: "Development", description: "We build your solution with cutting-edge technology" },
-    { number: "05", title: "Testing", description: "We ensure everything works flawlessly before launch" },
-    { number: "06", title: "Launch", description: "We deploy your project and provide ongoing support" }
+    { number: "01", title: "Understanding Needs", description: "We analyze your business challenges and workforce requirements." },
+    { number: "02", title: "Tailored Strategy", description: "We design customized HR and business strategies to match your goals." },
+    { number: "03", title: "Implementation", description: "Our experts execute recruitment, training, or consulting services effectively." },
+    { number: "04", title: "Collaboration", description: "We work closely with your teams to ensure seamless integration and adoption." },
+    { number: "05", title: "Monitoring & Support", description: "We track performance and provide continuous support to maximize results." },
+    { number: "06", title: "Growth & Success", description: "Our partnership helps your business scale and employees thrive." }
   ];
 
+  
   return (
     <div className={styles.servicesPage}>
       {/* Header Section */}
       <section id="header" className={`${styles.header} ${isVisible.header ? styles.visible : ''}`}>
         <div className={styles.shapeDivider}>
-          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className={styles.shapeFill}></path>
-          </svg>
+         
         </div>
         <div className={styles.headerContent}>
           <span className={styles.badge}>Our Expertise</span>
-          <h1 className={styles.title}>Our <span className={styles.highlight}>Services</span></h1>
+          <h1 className={styles.title}>Our <span >Services</span></h1>
           <div className={styles.underline}></div>
           <p className={styles.subtitle}>
             We provide end-to-end digital solutions to help your business grow and stand out online.

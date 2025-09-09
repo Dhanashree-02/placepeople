@@ -71,15 +71,11 @@ export default function Careers() {
       <section id="hero" className={`${styles.hero} ${isVisible.hero ? styles.visible : ''}`}>
         <div className={styles.heroContent}>
           <span className={styles.badge}>Join Our Team</span>
-          <h1>Careers at <span className={styles.highlight}>PlacePeople</span></h1>
+          <h1>Careers at <span >PlacePeople</span></h1>
           <p>Join our team of passionate designers, developers, and strategists to build impactful digital experiences that transform businesses.</p>
           <button className={styles.primaryBtn}>View Open Positions</button>
         </div>
-        <div className={styles.shapeDivider}>
-          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className={styles.shapeFill}></path>
-          </svg>
-        </div>
+       
       </section>
 
       {/* Job Openings */}
@@ -131,13 +127,13 @@ export default function Careers() {
         
         <div className={styles.cultureGallery}>
           <div className={styles.galleryItem}>
-            <img src="/images/team-1.jpg" alt="Team collaboration" />
+            <img src="/images/work-1.jfif" alt="Team collaboration" />
           </div>
           <div className={styles.galleryItem}>
-            <img src="/images/team-2.jpg" alt="Office space" />
+            <img src="/images/pc.jfif" alt="Office space" />
           </div>
           <div className={styles.galleryItem}>
-            <img src="/images/team-3.jpg" alt="Team event" />
+            <img src="/images/hero.jfif" alt="Team event" />
           </div>
         </div>
       </section>

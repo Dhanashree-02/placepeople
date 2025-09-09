@@ -311,14 +311,20 @@
     font-weight: 600;
     font-size: 15px;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: all 0.3s ease;  
     display: inline-block;
   }
   
+  .navCta {
+    margin: 0 24px;  /* add space to the left */
+  }
+
   .btnPrimary {
     background: linear-gradient(135deg, #4a6cf7 0%, #2b3cf7 100%);
     color: #fff !important;
     box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+    padding: 15px 40px; 
+
   }
   
   .btnPrimary:hover {
@@ -372,3 +378,4 @@
       transform: translateX(0);
     }
     }
+

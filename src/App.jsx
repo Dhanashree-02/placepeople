@@ -16,7 +16,17 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
+          {/* <Route path="/services" element={<Services />} /> */}
+
+          <Route path="/services" element={<Services />}>
+  <Route path="recruitment" element={<div>Recruitment Page</div>} />
+  <Route path="staffing" element={<div>Staffing Page</div>} />
+  <Route path="hr-consulting" element={<div>HR Consulting Page</div>} />
+  <Route path="training" element={<div>Training Page</div>} />
+  <Route path="career-counseling" element={<div>Career Counseling Page</div>} />
+</Route>
+ 
+
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
           <Route path="/careers" element={<Careers />} />
