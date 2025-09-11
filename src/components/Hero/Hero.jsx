@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FaArrowRight, FaAward, FaPlay, FaStar, FaUsers, FaRocket } from "react-icons/fa";
+import { FaArrowRight, FaRocket, FaUsers } from "react-icons/fa";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -10,9 +10,10 @@ export default function Hero() {
   const heroRef = useRef(null);
 
   const images = [
-    "/images/hero.jfif",
-    "/images/work-1.jfif",
-    "/images/work-2.jfif"
+    "/images/hero1.jpg",
+    "/images/hero.png",
+    "/images/work-1.jpg",
+    "/images/work-2.jpg"
   ];
 
   useEffect(() => {

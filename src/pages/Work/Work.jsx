@@ -3,14 +3,14 @@ import styles from "./Work.module.css";
 import Stats from "../Stats/Stats";
 
 const items = [
-  { src: "/images/work-1.jfif", title: "E-commerce Redesign" },
-  { src: "/images/work-2.jfif", title: "SaaS Marketing Site" },
-  { src: "/images/work-3.jfif", title: "Fintech Dashboard" },
-  { src: "/images/work-4.jfif", title: "Healthcare Portal" },
-  { src: "/images/work-1.jfif", title: "Travel Booking App" },
-  { src: "/images/work-2.jfif", title: "Real Estate Platform" },
-  { src: "/images/work-3.jfif", title: "Food Delivery Website" },
-  { src: "/images/work-4.jfif", title: "Education LMS" },
+  { src: "/images/work-1.jpg", title: "E-commerce Redesign" },
+  { src: "/images/work-2.jpg", title: "SaaS Marketing Site" },
+  { src: "/images/work-3.png", title: "Fintech Dashboard" },
+  { src: "/images/work-4.png", title: "Healthcare Portal" },
+  { src: "/images/work-5.webp", title: "Travel Booking App" },
+  { src: "/images/work-6.webp", title: "Real Estate Platform" },
+  { src: "/images/work-7.jpg", title: "Food Delivery Website" },
+  { src: "/images/work-8.jfif", title: "Education LMS" },
 ];
 
 export default function Work() {

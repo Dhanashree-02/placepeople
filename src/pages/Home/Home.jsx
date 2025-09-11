@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef } from "react";
-import { FaArrowRight, FaChartLine, FaCode, FaPalette } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaArrowRight, FaHeartbeat, FaCode, FaPalette, FaBriefcase, FaUsers } from "react-icons/fa";
 import Hero from "../../components/Hero/Hero";
 import Testimonials from "../Testimonials/Testimonials";
 import styles from "./Home.module.css";
@@ -144,105 +144,107 @@ export default function Home() {
 
       
           <div className={styles.whyChooseImage}>
-            <img src="/images/pc.jfif" alt="Our Team" />
+            <img src="/images/work-3.png" alt="why choose us" />
           </div>
         </div>
       </section>
 
+{/* Services Preview */}
+<section
+  id="services"
+  className={`${styles.sectionAlt} ${styles.servicesSection} ${
+    isVisible.services ? styles.visible : ""
+  }`}
+>
+  <div className={styles.sectionHeader}>
+    <h2>
+      Our <span className={styles.highlight}>Services</span>
+    </h2>
+    <div className={styles.underline}></div>
+  </div>
+  <div className={styles.cards}>
+    <div className={styles.card}>
+      <div className={styles.cardIcon}>
+        <FaUsers />
+      </div>
+      <h3>Recruitment</h3>
+      <p>Helping companies find the right talent through structured hiring and selection processes.</p>
+      <a href="/services" className={styles.cardLink}>
+        Learn more <FaArrowRight className={styles.arrowIcon} />
+      </a>
+    </div>
+    <div className={styles.card}>
+      <div className={styles.cardIcon}>
+        <FaBriefcase />
+      </div>
+      <h3>Staffing Solutions</h3>
+      <p>Flexible staffing models to match your business needs, from short-term to long-term placements.</p>
+      <a href="/services" className={styles.cardLink}>
+        Learn more <FaArrowRight className={styles.arrowIcon} />
+      </a>
+    </div>
+    <div className={styles.card}>
+      <div className={styles.cardIcon}>
+        <FaHeartbeat />
+      </div>
+      <h3>Career Counseling</h3>
+      <p>Guiding individuals to make the right career choices with expert counseling and mentoring.</p>
+      <a href="/services" className={styles.cardLink}>
+        Learn more <FaArrowRight className={styles.arrowIcon} />
+      </a>
+    </div>
+  </div>
+  <div className={styles.viewAllWork}>
+    <a href="/services" className={styles.viewAllBtn}>View All Services</a>
+  </div> 
+</section>
 
-     
 
-      {/* Services Preview */}
-      <section
-        id="services"
-        className={`${styles.sectionAlt} ${styles.servicesSection} ${
-          isVisible.services ? styles.visible : ""
-        }`}
-      >
-        <div className={styles.sectionHeader}>
-          <h2>
-            Our <span className={styles.highlight}>Services</span>
-          </h2>
-          <div className={styles.underline}></div>
-        </div>
-        <div className={styles.cards}>
-          <div className={styles.card}>
-            <div className={styles.cardIcon}>
-              <FaPalette />
-            </div>
-            <h3>Web Design</h3>
-            <p>Modern, responsive, and user-friendly designs tailored to your brand.</p>
-            <a href="/services" className={styles.cardLink}>
-              Learn more <FaArrowRight className={styles.arrowIcon} />
-            </a>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardIcon}>
-              <FaCode />
-            </div>
-            <h3>Development</h3>
-            <p>High-performance web apps using the latest technologies.</p>
-            <a href="/services" className={styles.cardLink}>
-              Learn more <FaArrowRight className={styles.arrowIcon} />
-            </a>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardIcon}>
-              <FaChartLine />
-            </div>
-            <h3>Digital Marketing</h3>
-            <p>SEO, social media, and growth strategies to boost visibility.</p>
-            <a href="/services" className={styles.cardLink}>
-              Learn more <FaArrowRight className={styles.arrowIcon} />
-            </a>
-          </div>
-        </div>
-      </section>
+{/* Work Showcase */}
+<section
+  id="work"
+  className={`${styles.section} ${styles.workSection} ${
+    isVisible.work ? styles.visible : ""
+  }`}
+>
+  <div className={styles.sectionHeader}>
+    <h2>
+      Our <span className={styles.highlight}>Work</span>
+    </h2>
+    <div className={styles.underline}></div>
+    <p>We partner with brands to create memorable experiences, from design to full-scale development.</p>
+  </div>
+  <div className={styles.grid}>
+    <div className={styles.workItem}>
+      <img src="/images/work-6.webp" alt="Project 1" />
+      <div className={styles.workOverlay}>
+        <h3>Creative Portfolio Website</h3>
+        <p>Design & Development</p>
+        <a href="/work" className={styles.workLink}>View Project</a>
+      </div>
+    </div>
+    <div className={styles.workItem}>
+      <img src="/images/work-5.webp" alt="Project 2" />
+      <div className={styles.workOverlay}>
+        <h3>Corporate Rebranding</h3>
+        <p>Branding & Visual Identity</p>
+        <a href="/work" className={styles.workLink}>View Project</a>
+      </div>
+    </div>
+    <div className={styles.workItem}>
+      <img src="/images/work-7.jpg" alt="Project 3" />
+      <div className={styles.workOverlay}>
+        <h3>Mobile App Design</h3>
+        <p>UI/UX & Development</p>
+        <a href="/work" className={styles.workLink}>View Project</a>
+      </div>
+    </div>
+  </div>
+  <div className={styles.viewAllWork}>
+    <a href="/work" className={styles.viewAllBtn}>View All Projects</a>
+  </div>
+</section>
 
-      {/* Work Showcase */}
-      <section
-        id="work"
-        className={`${styles.section} ${styles.workSection} ${
-          isVisible.work ? styles.visible : ""
-        }`}
-      >
-        <div className={styles.sectionHeader}>
-          <h2>
-            Our <span className={styles.highlight}>Work</span>
-          </h2>
-          <div className={styles.underline}></div>
-          <p>Take a look at some of the exciting projects we've worked on.</p>
-        </div>
-        <div className={styles.grid}>
-          <div className={styles.workItem}>
-            <img src="/images/work-1.jfif" alt="Project 1" />
-            <div className={styles.workOverlay}>
-              <h3>E-commerce Platform</h3>
-              <p>Web Design & Development</p>
-              <a href="/work" className={styles.workLink}>View Project</a>
-            </div>
-          </div>
-          <div className={styles.workItem}>
-            <img src="/images/work-2.jfif" alt="Project 2" />
-            <div className={styles.workOverlay}>
-              <h3>Brand Identity</h3>
-              <p>Branding & Design</p>
-              <a href="/work" className={styles.workLink}>View Project</a>
-            </div>
-          </div>
-          <div className={styles.workItem}>
-            <img src="/images/work-3.jfif" alt="Project 3" />
-            <div className={styles.workOverlay}>
-              <h3>Mobile Application</h3>
-              <p>UI/UX & Development</p>
-              <a href="/work" className={styles.workLink}>View Project</a>
-            </div>
-          </div>
-        </div>
-        <div className={styles.viewAllWork}>
-          <a href="/work" className={styles.viewAllBtn}>View All Projects</a>
-        </div>
-      </section>
 
       {/* Testimonials */}
       <Testimonials />
