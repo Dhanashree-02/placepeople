@@ -127,13 +127,13 @@ export default function Careers() {
         
         <div className={styles.cultureGallery}>
           <div className={styles.galleryItem}>
-            <img src="/images/work-1.jfif" alt="Team collaboration" />
+            <img src="/images/work-1.jpg" alt="Team collaboration" />
           </div>
           <div className={styles.galleryItem}>
-            <img src="/images/pc.jfif" alt="Office space" />
+            <img src="/images/work-2.jpg" alt="Office space" />
           </div>
           <div className={styles.galleryItem}>
-            <img src="/images/hero.jfif" alt="Team event" />
+            <img src="/images/work-3.png" alt="Team event" />
           </div>
         </div>
       </section>

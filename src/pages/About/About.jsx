@@ -72,7 +72,7 @@ export default function About() {
 
             <div className={styles.imageCard}>
               <div className={styles.imageWrapper}>
-                <img src="/images/about.jfif" alt="About PlacePeople" />
+                <img src="/images/work-1.jpg" alt="About PlacePeople" />
                 <div className={styles.imageBadge}>
                   <span>10+</span>
                   <small>Years Experience</small>
