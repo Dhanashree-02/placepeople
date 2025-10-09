@@ -25,7 +25,7 @@ export default function Navbar() {
           <div className={styles.logoWrapper}>
             <div className={styles.logoShape}></div>
             <span className={styles.logoText}>
-              Place<span className={styles.highlight}>People</span>
+              Place<span className={styles.highlight}> Smart </span>People 
             </span>
           </div>
         </Link>
