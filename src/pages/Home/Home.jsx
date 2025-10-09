@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import Hero from "../../components/Hero/Hero";
 import Testimonials from "../Testimonials/Testimonials";
 import styles from "./Home.module.css";
+import WhyChoose from "../WhyChoose/WhyChoose";
 
 export default function Home() {
   const [isVisible, setIsVisible] = useState({
@@ -134,66 +135,8 @@ export default function Home() {
       <Hero />
 
       {/* Why Choose Us */}
-      <section
-        id="whyChoose"
-        className={`${styles.section} ${styles.whyChooseSection} ${
-          isVisible.whyChoose ? styles.visible : ""
-        }`}
-      >
-        <div className={styles.sectionHeader}>
-          <h2>
-            Why <span className={styles.highlight}>Choose Us</span>
-          </h2>
-          <div className={styles.underline}></div>
-        </div>
 
-        <div className={styles.whyChooseContent}>
-          {/* Text */}
-          <div className={styles.whyChooseText}>
-            <p>
-              We craft creative, conversion-focused experiences for ambitious businesses. 
-              With years of experience, we've helped 150+ clients grow and thrive in their markets.
-            </p>
-            <p>
-              Our team of experts delivers personalized strategies, innovative solutions, and measurable results.
-              From startups to established enterprises, we drive success across industries.
-            </p>
-            <p>
-              Partner with us for cutting-edge solutions, seamless execution, and tangible outcomes that elevate your business.
-            </p>
-          </div>
-
-          {/* Image */}
-          <div className={styles.whyChooseImage}>
-            <img src="/images/work-3.png" alt="Creative Solutions" />
-          </div>
-        </div>
-
-        {/* KPI Row */}
-        <div className={styles.kpiRow}>
-          <div className={styles.kpi}>
-            <b>{counters.projects}+</b>
-            <small>Projects Completed</small>
-          </div>
-          <div className={styles.kpi}>
-            <b>{counters.clients}+</b>
-            <small>Clients Served</small>
-          </div>
-          <div className={styles.kpi}>
-            <b>{counters.satisfaction}/5</b>
-            <small>Client Satisfaction</small>
-          </div>
-          <div className={styles.kpi}>
-            <b>{counters.experience}+</b>
-            <small>Years Experience</small>
-          </div>
-          <div className={styles.kpi}>
-            <b>{counters.awards}</b>
-            <small>Awards Won</small>
-          </div>
-        </div>
-      </section>
-
+<WhyChoose />
       {/* Services Section */}
       <section
         id="services"
