@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import styles from "./Work.module.css";
+import { motion } from "framer-motion";
 import WhyChoose from "../WhyChoose/WhyChoose";
 
 // Hero content
 const heroData = {
-  title: "Showcasing Our Expertise",
-  subtitle: "Innovative design and development solutions across multiple industries",
+  title: "Transforming Ideas Into Digital Experiences",
+  subtitle: "We craft stunning websites, apps, and platforms that empower businesses to grow and succeed.",
+  primaryCta: "Get a Free Consultation",
+  secondaryCta: "Explore Our Work"
 };
+
 
 // Work items
 const items = [
@@ -26,17 +30,52 @@ export default function Work() {
   return (
     <div>
       {/* Hero Section */}
-      <section className={styles.hero}>
-        <div className={styles.overlay}></div>
-        <div className={styles.container}>
-          <h1 className={styles.title}>{heroData.title}</h1>
-          <p className={styles.subtitle}>{heroData.subtitle}</p>
-          <div className={styles.buttons}>
-            <a href="#contact" className={styles.ctaPrimary}>Get a Quote</a>
-            <a href="#work" className={styles.ctaSecondary}>View Our Work</a>
-          </div>
-        </div>
-      </section>
+<section className={styles.hero}>
+  <div className={styles.overlay}></div>
+
+  <div className={styles.container}>
+    <motion.h1
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className={styles.title}
+    >
+      {heroData.title}
+    </motion.h1>
+
+    <motion.p
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, delay: 0.3 }}
+      className={styles.subtitle}
+    >
+      {heroData.subtitle}
+    </motion.p>
+
+    <motion.div
+      className={styles.buttons}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.6 }}
+    >
+      <a href="/contact" className={styles.ctaPrimary}>
+        {heroData.primaryCta}
+      </a>
+
+    </motion.div>
+  </div>
+
+  <motion.div
+    className={styles.floatingShapes}
+    animate={{ rotate: 360 }}
+    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+  >
+    <div className={styles.circle}></div>
+    <div className={styles.triangle}></div>
+    <div className={styles.square}></div>
+  </motion.div>
+</section>
+
 
       {/* Work Section */}
       <section id="work" className={styles.work}>
