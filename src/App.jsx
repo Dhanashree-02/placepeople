@@ -8,13 +8,17 @@ import About from "./pages/About/About";
 import Careers from "./pages/Careers/Careers";
 import Contact from "./pages/Contact/Contact";
 import "./index.css";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop"
 
 function App() {
   return (
     <Router>
       <Navbar />
       <main>
+                        <ScrollToTop />
+
         <Routes>
+
           <Route path="/" element={<Home />} />
           {/* <Route path="/services" element={<Services />} /> */}
 

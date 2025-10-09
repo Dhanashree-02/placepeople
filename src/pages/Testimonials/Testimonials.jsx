@@ -1,5 +1,10 @@
 import React from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 import styles from "./Testimonials.module.css";
+import { FaQuoteLeft } from "react-icons/fa";
 
 const items = [
   {
@@ -35,33 +40,41 @@ const items = [
 export default function Testimonials() {
   return (
     <section id="testimonials" className={styles.testimonials}>
-      <div className="container">
-        <div className={styles.sectionHead}>
-          <div className={styles.title}>
-            <span className={styles.badge}>Kind words</span>
-            <h2>Testimonials</h2>
-          </div>
-        </div>
+      <div className={styles.container}>
+        <h2 className={styles.heading}>What Our Clients Say</h2>
 
-        <div className={styles.grid}>
+        <Swiper
+          modules={[Pagination, Autoplay]}
+          spaceBetween={40}
+          slidesPerView={1}
+          pagination={{ clickable: true }}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
+          loop={true}
+          className={styles.swiper}
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+        >
           {items.map((t, i) => (
-            <div className={styles.card} key={i} data-aos="fade-up">
-              <div className={styles.header}>
-                <img
-                  src={t.avatar}
-                  alt={t.author}
-                  className={styles.avatar}
-                />
-                <div>
-                  <strong>{t.author}</strong>
-                  <br />
-                  <small className={styles.role}>{t.role}</small>
+            <SwiperSlide key={i}>
+              <div className={styles.card}>
+                <div className={styles.imageWrap}>
+                  <img src={t.avatar} alt={t.author} className={styles.avatar} />
+                </div>
+
+                <FaQuoteLeft className={styles.quoteIcon} />
+
+                <p className={styles.quoteText}>“{t.quote}”</p>
+
+                <div className={styles.authorInfo}>
+                  <h4>{t.author}</h4>
+                  <p>{t.role}</p>
                 </div>
               </div>
-              <p className={styles.quote}>“{t.quote}”</p>
-            </div>
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
     </section>
   );

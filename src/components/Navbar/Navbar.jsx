@@ -79,17 +79,12 @@ export default function Navbar() {
             <NavLink to="/careers" onClick={() => setOpen(false)} className={({ isActive }) => (isActive ? styles.active : '')}>
               Careers
             </NavLink>
-          </div>
 
-          <div className={styles.navCta}>
-            <NavLink
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className={`${styles.btn} ${styles.btnPrimary}`}
-            >
+             <NavLink to="/contact" onClick={() => setOpen(false)} className={({ isActive }) => (isActive ? styles.active : '')}>
               Get in Touch
             </NavLink>
-          </div>
+
+          </div>        
         </nav>
       </div>
 

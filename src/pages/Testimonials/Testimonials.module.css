@@ -1,70 +1,132 @@
 .testimonials {
-    padding: 10px 0;
-    background: #f9f9ff;
+  padding: 120px 0; /* 🔼 More top space so images show fully */
+  background: linear-gradient(180deg, #f9f9ff 0%, #f0f0fc 100%);
+  text-align: center;
+  overflow: visible; /* 🔥 Important: allow overflowed images to show */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.heading {
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 80px; /* more breathing room */
+  font-weight: 700;
+}
+
+/* === Slider === */
+.swiper {
+  padding-bottom: 80px;
+  overflow: visible !important; /* 🔥 ensures top image not cut */
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 70px 25px 35px; /* 🔼 increased top padding for floating image */
+  position: relative;
+  text-align: center;
+  transition: all 0.3s ease;
+  overflow: visible; /* 🔥 let avatar overlap freely */
+  min-height: 280px; /* ensures consistent height */
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* === Image Half Outside Card === */
+.imageWrap {
+  position: absolute;
+  top: -55px; /* 🔼 higher overlap */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+/* === Quote Icon === */
+.quoteIcon {
+  font-size: 1.6rem;
+  color: #6c63ff;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+/* === Quote Text === */
+.quoteText {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 20px;
+  padding: 0 10px;
+  position: relative;
+  z-index: 2;
+}
+
+/* === Author Info === */
+.authorInfo h4 {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.authorInfo p {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* === Swiper Pagination === */
+.swiper-pagination-bullet {
+  background: #6c63ff !important;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  width: 20px;
+  border-radius: 10px;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    margin: 0 auto;
+    min-height: 300px;
   }
-  
-  .sectionHead {
-    text-align: center;
+
+  .heading {
+    font-size: 1.8rem;
     margin-bottom: 50px;
   }
-  
-  .title h2 {
-    font-size: 2rem;
-    color: #333;
-    margin-top: 10px;
+
+  .imageWrap {
+    top: -50px;
+    width: 90px;
+    height: 90px;
   }
-  
-  .badge {
-    background: #6c63ff;
-    color: #fff;
-    font-size: 0.8rem;
-    padding: 5px 12px;
-    border-radius: 20px;
-    text-transform: uppercase;
-  }
-  
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-  }
-  
-  .card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
-  }
-  
-  .header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-  }
-  
+
   .avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    object-fit: cover;
-    border: 2px solid #6c63ff;
+    width: 90px;
+    height: 90px;
   }
-  
-  .role {
-    color: #666;
-    font-size: 0.9rem;
-  }
-  
-  .quote {
-    font-style: italic;
-    color: #444;
-    line-height: 1.6;
-  }
-  
+}
