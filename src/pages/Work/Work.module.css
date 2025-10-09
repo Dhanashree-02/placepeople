@@ -4,10 +4,10 @@
   height: 100vh;
   background: linear-gradient(135deg, #6c63ff 0%, #5a4bff 50%, #4338ca 100%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  animation: fadeIn 1.5s ease forwards;
 }
 
 .overlay {
@@ -25,9 +25,9 @@
   z-index: 2;
   text-align: center;
   padding: 0 20px;
-  animation: slideUp 1s ease forwards;
 }
 
+/* Title Animation */
 .title {
   font-size: 3.5rem;
   font-weight: 800;
@@ -37,26 +37,28 @@
   -webkit-text-fill-color: transparent;
   margin-bottom: 20px;
   opacity: 0;
-  animation: fadeInText 1s ease forwards;
+  animation: fadeInUp 1s ease forwards;
   animation-delay: 0.3s;
 }
 
+/* Subtitle Animation */
 .subtitle {
   font-size: 1.2rem;
   color: #f2f2f2;
   margin-bottom: 40px;
   line-height: 1.6;
   opacity: 0;
-  animation: fadeInText 1s ease forwards;
+  animation: fadeInUp 1s ease forwards;
   animation-delay: 0.6s;
 }
 
+/* Buttons Animation */
 .buttons {
   display: flex;
   justify-content: center;
   gap: 20px;
   opacity: 0;
-  animation: fadeInText 1s ease forwards;
+  animation: fadeInUp 1s ease forwards;
   animation-delay: 0.9s;
 }
 
@@ -142,20 +144,42 @@
   border-radius: 12px;
 }
 
-/* ---------------- Work Section ---------------- */
-.work {
-  padding: 4rem 2rem;
-  background: #f9faff;
+/* ---------------- Animations ---------------- */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.sectionTitle {
-  text-align: center;
-  font-size: 2.5rem;
-  color: #222;
-  margin-bottom: 2rem;
+@keyframes floatShapes {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(15deg); }
 }
 
-/* ---------------- Work Grid ---------------- */
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+
+
+/* Work Grid */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -170,8 +194,8 @@
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
   cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .card:hover {
@@ -191,17 +215,22 @@
   filter: brightness(0.8);
 }
 
+/* Overlay for hover info */
 .cardOverlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
-  padding: 1.5rem;
+  background: rgba(0,0,0,0.65);
+  padding: 1rem;
   color: #fff;
-  transform: translateY(30px);
+  transform: translateY(100%);
   opacity: 0;
   transition: transform 0.4s ease, opacity 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
 }
 
 .card:hover .cardOverlay {
@@ -211,217 +240,33 @@
 
 .cardOverlay h4 {
   font-size: 1.6rem;
-  margin: 0;
+  margin-bottom: 0.5rem;
   color: #00c3ff;
 }
 
-/* ---------------- Company Section ---------------- */
-.company {
-  padding: 4rem 2rem;
-  background: #fff;
-  text-align: center;
-}
-
-.company h2 {
-  font-size: 2.5rem;
-  color: #222;
+.cardDesc {
+  font-size: 0.95rem;
   margin-bottom: 1rem;
+  color: #fff;
+  line-height: 1.4;
 }
 
-.company p {
-  font-size: 1.1rem;
-  color: #555;
-  max-width: 800px;
-  margin: 0 auto 2rem;
-  line-height: 1.6;
-}
-
-.highlights {
-  list-style: none;
-  padding: 0;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.highlights li {
-  font-size: 1rem;
-  color: #4a6cf7;
-  margin: 0.5rem 0;
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.highlights li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #00c3ff;
-}
-
-/* ---------------- Modal ---------------- */
-.modalBackdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-  animation: fadeIn 0.3s ease forwards;
-}
-
-.modal {
-  background: #fff;
-  border-radius: 12px;
-  padding: 2rem;
-  max-width: 600px;
-  width: 90%;
-  text-align: center;
-  position: relative;
-  animation: slideUp 0.3s ease forwards;
-}
-
-.modal h3 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-  color: #4a4a4a;
-}
-
-.modal p {
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
-  color: #555;
-  line-height: 1.6;
-}
-
-.closeBtn {
-  padding: 0.6rem 1.5rem;
-  background: linear-gradient(135deg, #0077ff, #00c3ff);
+.cardBtn {
+  padding: 0.5rem 1.2rem;
+  background: #00c3ff;
+  border: none;
+  border-radius: 8px;
   color: #fff;
   font-weight: 600;
-  border: none;
-  border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.closeBtn:hover {
-  background: linear-gradient(135deg, #00c3ff, #0077ff);
+.cardBtn:hover {
+  background: #0077ff;
   transform: translateY(-2px);
 }
 
-/* ---------------- Animations ---------------- */
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes fadeInText {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideUp {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes floatShapes {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(15deg); }
-}
-
-/* ---------------- Responsive ---------------- */
-@media (max-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 992px) {
-  .hero {
-    flex-direction: column-reverse;
-    text-align: center;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .title {
-    font-size: 2.4rem;
-  }
-
-  .subtitle {
-    font-size: 1rem;
-  }
-
-  .buttons {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    height: 250px;
-  }
-
-  .cardOverlay h4 {
-    font-size: 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    height: 220px;
-  }
-
-  .cardOverlay h4 {
-    font-size: 1.1rem;
-  }
-}
-
-/* ---------------- CTA Section ---------------- */
-.ctaSection {
-  padding: 4rem 2rem;
-  background: linear-gradient(135deg, #4a6cf7, #2b3cf7);
-  color: #fff;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.ctaHeader h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.ctaHeader .highlight {
-  color: #fff;
-}
-
-.ctaHeader .underline {
-  width: 80px;
-  height: 4px;
-  background: #fff;
-  margin: 0.5rem auto 2rem auto;
-  border-radius: 2px;
-}
-
-.ctaContent p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
 
 /* ---------------- CTA Buttons ---------------- */
 .ctaButtons {
@@ -492,5 +337,141 @@
   }
   .ctaContent p {
     font-size: 1rem;
+  }
+}
+
+
+/* Section Header */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionHeader h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: 0.5px;
+}
+
+
+.highlight {
+  background: linear-gradient(135deg, #0077ff, #00c3ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.underline {
+  width: 90px;
+  height: 5px;
+  background: linear-gradient(90deg, #0077ff, #00c3ff);
+  margin: 1rem auto 1.5rem;
+  border-radius: 3px;
+}
+
+
+/* ---------------- Modal ---------------- */
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeInModal 0.3s ease forwards;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUpModal 0.3s ease forwards;
+}
+
+.modal h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #4a4a4a;
+}
+
+.modal p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.closeBtn {
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, #0077ff, #00c3ff);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.closeBtn:hover {
+  background: linear-gradient(135deg, #00c3ff, #0077ff);
+  transform: translateY(-2px);
+}
+
+/* ---------------- Modal Animations ---------------- */
+@keyframes fadeInModal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpModal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal {
+    padding: 1.5rem;
+  }
+
+  .modal h3 {
+    font-size: 1.5rem;
+  }
+
+  .modal p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .closeBtn {
+    width: 100%;
+    padding: 0.8rem;
   }
 }

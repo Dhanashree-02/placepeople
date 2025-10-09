@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import styles from "./Work.module.css";
 import WhyChoose from "../WhyChoose/WhyChoose";
 
@@ -21,18 +20,6 @@ const items = [
   { src: "/images/work-8.jfif", title: "Education LMS", details: "Developed a learning management system for online courses and student tracking." },
 ];
 
-// Company info
-const companyInfo = {
-  name: "SmartMatrix Digital Services Pvt. Ltd.",
-  description: "We are a full-service digital solutions company delivering innovative web, mobile, and software products. Our team excels in UI/UX design, development, and digital transformation for clients across industries.",
-  highlights: [
-    "Over 50 successful projects delivered",
-    "Specialists in web and mobile applications",
-    "24/7 client support and agile development",
-    "Innovative solutions tailored to your business needs"
-  ]
-};
-
 export default function Work() {
   const [selected, setSelected] = useState(null);
 
@@ -49,54 +36,46 @@ export default function Work() {
             <a href="#work" className={styles.ctaSecondary}>View Our Work</a>
           </div>
         </div>
-        <div className={styles.floatingShapes}>
-          <div className={styles.circle}></div>
-          <div className={styles.triangle}></div>
-          <div className={styles.square}></div>
-        </div>
       </section>
 
       {/* Work Section */}
       <section id="work" className={styles.work}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Our Projects</h2>
-          <div className={styles.grid}>
-            {items.map((item, i) => (
-              <div className={styles.card} key={i} onClick={() => setSelected(item)}>
-                <img src={item.src} alt={item.title} />
-                <div className={styles.cardOverlay}>
-                  <h4>{item.title}</h4>
-                </div>
-              </div>
-            ))}
+          <div className={styles.sectionHeader}>
+            <h2>Our <span className={styles.highlight}>Projects</span></h2>
+            <div className={styles.underline}></div>
           </div>
+         
+         <div className={styles.grid}>
+  {items.map((item, i) => (
+    <div
+      className={styles.card}
+      key={i}
+      onClick={() => setSelected(item)} // Entire card clickable
+    >
+      <img src={item.src} alt={item.title} />
+      <div className={styles.cardOverlay}>
+        <h4>{item.title}</h4>
+        <p className={styles.cardDesc}>{item.details.substring(0, 60)}...</p>
+        <button
+          className={styles.cardBtn}
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent card's onClick from firing twice
+            setSelected(item);
+          }}
+        >
+          View Details
+        </button>
+      </div>
+    </div>
+  ))}
+</div>
+
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
+      {/* Why Choose Us */}
       <WhyChoose />
-
-      {/* CTA Section */}
-      <section id="cta" className={styles.ctaSection}>
-        <div className={styles.ctaHeader}>
-          <h2>Partner with <span className={styles.highlight}>PlaceSmartPeople</span> for Growth</h2>
-          <div className={styles.underline}></div>
-        </div>
-        <div className={styles.ctaContent}>
-          <p>
-            Let's work together to create innovative digital solutions that drive real results.
-            Our team ensures seamless execution, agile development, and measurable outcomes for your business.
-          </p>
-          <div className={styles.ctaButtons}>
-            <Link to="/contact">
-              <button className={styles.primaryBtn}>Get in Touch</button>
-            </Link>
-            <Link to="/work">
-              <button className={styles.secondaryBtn}>Explore Our Work</button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Modal */}
       {selected && (
